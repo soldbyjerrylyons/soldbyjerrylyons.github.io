@@ -261,6 +261,10 @@ document.addEventListener('DOMContentLoaded', function () {
   // creates the FUB lead, and emails a branded report from Jerry's work mailbox.
   var valForm = document.getElementById('valuation-form');
   if (valForm) {
+    // Mailed postcard/letter QR codes link here with ?src=mail-<batch>: keep it with the lead.
+    var mailSrc = (location.search.match(/[?&]src=(mail-[\w-]{1,20})/) || [])[1] || '';
+    var mailField = document.getElementById('val-mail-source');
+    if (mailField && mailSrc) mailField.value = mailSrc.toLowerCase();
     valForm.addEventListener('submit', function (e) {
       e.preventDefault();
       var resultBox = document.getElementById('valuation-result');
@@ -284,6 +288,7 @@ document.addEventListener('DOMContentLoaded', function () {
         email: values.email || '', phone: values.phone || '',
         address: values.address || '', city: values.city || '', state: values.state || '', zip: values.zip || '',
         timeline: values.timeline || '', consent: values.consent === 'yes', monthlyOptIn: monthlyOptIn, company: values.company || '',
+        message: values.mailSource ? 'Came from mailed piece QR code (' + values.mailSource + ')' : '',
         pageUrl: window.location.href
       };
 
