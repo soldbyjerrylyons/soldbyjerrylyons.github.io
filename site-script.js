@@ -14,6 +14,90 @@ var FORMSPREE_ENDPOINT = 'https://formspree.io/f/mbdnozpq';
 // Cloudflare Worker relay for Follow Up Boss integration
 var FUB_RELAY_URL = 'https://fub-lead-relay.jerry-3a4.workers.dev';
 
+// ---------------------------------------------------------------------------
+// Ad tracking (added 2026-11-29 for Jerry's Google + Meta ads).
+// When someone lands with utm_* / gclid / fbclid in the link, remember the
+// FIRST such visit for 90 days (localStorage, this browser only, no cookies)
+// and send it with every form so FUB can show which ad brought the lead.
+// ---------------------------------------------------------------------------
+var AD_TOUCH_KEY = 'jl_ad_touch';
+var AD_TOUCH_DAYS = 90;
+var AD_TOUCH_FIELDS = ['utm_source', 'utm_medium', 'utm_campaign', 'utm_term', 'utm_content', 'gclid', 'fbclid'];
+var currentPageTouch = null; // fallback when localStorage is blocked (private mode)
+
+function readStoredTouch() {
+  try {
+    var raw = window.localStorage.getItem(AD_TOUCH_KEY);
+    if (!raw) return null;
+    var touch = JSON.parse(raw);
+    var age = Date.now() - Date.parse(touch && touch.first_seen || '');
+    if (age >= 0 && age <= AD_TOUCH_DAYS * 86400000) return touch;
+    window.localStorage.removeItem(AD_TOUCH_KEY); // older than 90 days
+  } catch (e) {}
+  return null;
+}
+
+function readAdTouch() {
+  return readStoredTouch() || currentPageTouch;
+}
+
+function captureAdTouch() {
+  try {
+    var params = new URLSearchParams(window.location.search);
+    var touch = {};
+    var found = false;
+    AD_TOUCH_FIELDS.forEach(function (key) {
+      var val = params.get(key);
+      if (val) { touch[key] = String(val).slice(0, 150); found = true; }
+    });
+    if (!found) return;
+    touch.landing_page = window.location.pathname;
+    touch.first_seen = new Date().toISOString();
+    currentPageTouch = touch;
+    try {
+      if (!readStoredTouch()) window.localStorage.setItem(AD_TOUCH_KEY, JSON.stringify(touch)); // first touch wins
+    } catch (e) {}
+  } catch (e) {}
+}
+
+// Flat copy of the ad fields (strings only) for the relay and Formspree.
+function adTouchFields() {
+  var touch = readAdTouch();
+  var out = {};
+  if (!touch) return out;
+  AD_TOUCH_FIELDS.concat(['landing_page', 'first_seen']).forEach(function (key) {
+    if (touch[key]) out[key] = String(touch[key]);
+  });
+  return out;
+}
+
+function appendAdFields(formData) {
+  var fields = adTouchFields();
+  Object.keys(fields).forEach(function (key) { formData.append(key, fields[key]); });
+}
+
+captureAdTouch();
+
+// Posts the Formspree backup copy. keepalive lets it finish even if the page
+// moves on to a thank-you page.
+function sendToFormspree(formData) {
+  appendAdFields(formData);
+  return fetch(FORMSPREE_ENDPOINT, {
+    method: 'POST',
+    body: formData,
+    headers: { 'Accept': 'application/json' },
+    keepalive: true
+  }).catch(function () { /* non-fatal */ });
+}
+
+// Waits for the lead requests (max a few seconds), then opens the thank-you page.
+function goToThankYou(url, promises) {
+  var done = false;
+  function go() { if (!done) { done = true; window.location.href = url; } }
+  Promise.all(promises.map(function (p) { return Promise.resolve(p).catch(function () {}); })).then(go);
+  setTimeout(go, 4000);
+}
+
 // Reads every field out of a form into a plain object.
 function collectFormValues(form) {
   var values = {};
@@ -58,13 +142,15 @@ function sendToFUB(formType, tagsCsv, values, pageUrl) {
     zip: values.zip || '',
     timeline: values.timeline || '',
     message: extra.join('; '),
-    pageUrl: pageUrl || window.location.href
+    pageUrl: pageUrl || window.location.href,
+    utm: adTouchFields()
   };
 
-  fetch(FUB_RELAY_URL, {
+  return fetch(FUB_RELAY_URL, {
     method: 'POST',
     headers: { 'Content-Type': 'application/json' },
-    body: JSON.stringify(payload)
+    body: JSON.stringify(payload),
+    keepalive: true
   }).catch(function () { /* non-fatal; Formspree backup still covers this lead */ });
 }
 
@@ -139,18 +225,43 @@ document.addEventListener('DOMContentLoaded', function () {
       formData.append('_subject', 'New Website Lead: ' + (form.dataset.leadForm || 'Website Form'));
       if (form.dataset.fubTags) formData.append('fub_tags', form.dataset.fubTags);
 
-      sendToFUB(form.dataset.leadForm || 'general', form.dataset.fubTags || '', values);
+      var fubSent = sendToFUB(form.dataset.leadForm || 'general', form.dataset.fubTags || '', values);
+      var backupSent = sendToFormspree(formData);
 
-      fetch(FORMSPREE_ENDPOINT, {
-        method: 'POST',
-        body: formData,
-        headers: { 'Accept': 'application/json' }
-      }).finally(function () {
+      // Forms with data-thank-you go to their thank-you page (where the ad
+      // "Lead" conversion fires); the rest keep the on-page confirmation.
+      if (form.dataset.thankYou) {
+        var btn = form.querySelector('button[type="submit"]');
+        if (btn) { btn.disabled = true; btn.textContent = 'Sending…'; }
+        goToThankYou(form.dataset.thankYou, [fubSent, backupSent]);
+        return;
+      }
+      backupSent.finally(function () {
         form.style.display = 'none';
         if (confirmBox) confirmBox.style.display = 'block';
       });
     });
   });
+
+  // Home value thank-you page: show the estimate the form just returned.
+  var tyHomeValue = document.getElementById('ty-home-value');
+  if (tyHomeValue) {
+    var report = null;
+    try { report = JSON.parse(window.sessionStorage.getItem('jl_home_value_report') || 'null'); } catch (e) {}
+    if (report && report.estimate) {
+      document.getElementById('val-estimate').textContent = formatValuationMoney(report.estimate);
+      document.getElementById('val-low').textContent = formatValuationMoney(report.rangeLow);
+      document.getElementById('val-high').textContent = formatValuationMoney(report.rangeHigh);
+      document.getElementById('val-address').textContent = report.formattedAddress || '';
+      document.getElementById('val-email').textContent = report.emailedTo || 'your email';
+      var tyMonthly = document.getElementById('val-monthly-note');
+      if (tyMonthly) tyMonthly.textContent = report.monthlyUpdates ? 'You are also signed up for a refreshed home value and neighborhood market update once a month. You can unsubscribe anytime.' : '';
+      tyHomeValue.style.display = 'block';
+    } else {
+      var tyFallback = document.getElementById('ty-home-value-fallback');
+      if (tyFallback) tyFallback.style.display = 'block';
+    }
+  }
 
   // Guided quiz modal (Ben Kinney-style: intent -> timeline -> contact -> thanks)
   var quizOverlay = document.getElementById('quiz-overlay');
@@ -221,11 +332,7 @@ document.addEventListener('DOMContentLoaded', function () {
         formData.append('intent', state.intent || '');
         formData.append('timeline', state.timeline || '');
 
-        fetch(FORMSPREE_ENDPOINT, {
-          method: 'POST',
-          body: formData,
-          headers: { 'Accept': 'application/json' }
-        }).finally(function () {
+        sendToFormspree(formData).finally(function () {
           goToStep(4);
         });
       });
@@ -246,11 +353,7 @@ document.addEventListener('DOMContentLoaded', function () {
 
       sendToFUB('footer-contact', intent, values);
 
-      fetch(FORMSPREE_ENDPOINT, {
-        method: 'POST',
-        body: formData,
-        headers: { 'Accept': 'application/json' }
-      }).finally(function () {
+      sendToFormspree(formData).finally(function () {
         footerForm.style.display = 'none';
         if (confirmBox) confirmBox.style.display = 'block';
       });
@@ -289,7 +392,8 @@ document.addEventListener('DOMContentLoaded', function () {
         address: values.address || '', city: values.city || '', state: values.state || '', zip: values.zip || '',
         timeline: values.timeline || '', consent: values.consent === 'yes', monthlyOptIn: monthlyOptIn, company: values.company || '',
         message: values.mailSource ? 'Came from mailed piece QR code (' + values.mailSource + ')' : '',
-        pageUrl: window.location.href
+        pageUrl: window.location.href,
+        utm: adTouchFields()
       };
 
       var formData = new FormData(valForm);
@@ -304,6 +408,22 @@ document.addEventListener('DOMContentLoaded', function () {
           return body;
         });
       }).then(function (report) {
+        // Normal path: save the estimate and open the thank-you page, which shows it.
+        var saved = false;
+        try {
+          window.sessionStorage.setItem('jl_home_value_report', JSON.stringify({
+            estimate: report.estimate, rangeLow: report.rangeLow, rangeHigh: report.rangeHigh,
+            formattedAddress: report.formattedAddress || payload.address,
+            emailedTo: report.emailedTo || payload.email, monthlyUpdates: Boolean(report.monthlyUpdates)
+          }));
+          saved = true;
+        } catch (e) {}
+        if (saved) {
+          status.textContent = 'Done! Opening your estimate…';
+          goToThankYou('site-thank-you-home-value.html', [sendToFormspree(formData)]);
+          return;
+        }
+        // Storage blocked: show the estimate right here, like before.
         document.getElementById('val-estimate').textContent = formatValuationMoney(report.estimate);
         document.getElementById('val-low').textContent = formatValuationMoney(report.rangeLow);
         document.getElementById('val-high').textContent = formatValuationMoney(report.rangeHigh);
@@ -317,8 +437,7 @@ document.addEventListener('DOMContentLoaded', function () {
         }
         valForm.style.display = 'none';
         if (resultBox) resultBox.style.display = 'block';
-        fetch(FORMSPREE_ENDPOINT, { method: 'POST', body: formData, headers: { 'Accept': 'application/json' } })
-          .catch(function () { /* FUB already has the structured lead */ });
+        sendToFormspree(formData); // FUB already has the structured lead
       }).catch(function (error) {
         status.className = 'valuation-status error';
         status.textContent = error.message || 'We could not complete the report. Please verify the address or call Jerry at (410) 430-3877.';
