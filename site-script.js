@@ -337,6 +337,9 @@ function formatValuationMoney(value) {
     if (host !== 'jerrylyonsrealestate.com' && host !== 'www.jerrylyonsrealestate.com') return;
     var ref = '';
     try { ref = document.referrer ? new URL(document.referrer).hostname : ''; } catch (e) {}
+    // Mailed-piece QR codes link here with ?src=mail-<batch>; count those scans as their own "source".
+    var src = (location.search.match(/[?&]src=(mail-[\w-]{1,20})/) || [])[1];
+    if (src) ref = 'qr-' + src.toLowerCase();
     var payload = JSON.stringify({ p: location.pathname, r: ref });
     navigator.sendBeacon('https://jerry-chat-agent.jerry-3a4.workers.dev/hit', new Blob([payload], { type: 'text/plain' }));
   } catch (e) {}
