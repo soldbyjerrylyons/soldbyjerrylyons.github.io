@@ -50,8 +50,8 @@ def put(path, tag, html):
 
 rows = load()
 first_year = min(r[0].year for r in rows)
-summary = (f'      <p class="center" style="color:var(--text-soft);margin:0 0 18px;">{len(rows)} closed sales since {first_year}'
-           f' &middot; buyers and sellers across Maryland</p>')
+# Jerry 2026-12-01: never publish a sales count (portals/FUB undercount him).
+summary = '      <p class="center" style="color:var(--text-soft);margin:0 0 18px;">Recent buyer and seller closings</p>'
 grid_all = '      <div class="grid-3">\n' + "\n".join(card(*r) for r in rows) + "\n      </div>"
 grid_home = '      <div class="grid-3">\n' + "\n".join(card(*r) for r in rows[:6]) + "\n      </div>"
 put("site-recently-sold.html", "RECENTLY-SOLD", summary + "\n" + grid_all)
