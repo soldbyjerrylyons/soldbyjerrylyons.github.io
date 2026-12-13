@@ -1,19 +1,24 @@
 {
   "_about": "Jerry Lyons' ONE shared record of market numbers. Written by the Website market update routine (monthly, from Bright MLS's official Baltimore Metro report PDF) and the Monday website check (weekly Freddie Mac rate) at the same time they update the website. Every other agent (FB/IG market post, LinkedIn, Google Business, chat agent) reads numbers ONLY from here. Never estimate; if the month you need isn't here yet, wait. Newest month first. ONLY THE 405 (Jerry, 2026-11-15: \"don't like the two different numbers for baltimore, please only keep the 405\"): the headline AND the ONLY Baltimore number shown anywhere public is months[0].baltimore_metro ('Baltimore area' / 'Baltimore Metro'), with months[0].baltimore_metro.notice as its source line. Any county data below (baltimore_county, counties, county_source_internal, county_notice_internal) is internal only - never shown anywhere public. Never combine areas or estimate.",
   "public_url": "https://jerrylyonsrealestate.com/data/market-numbers.json",
-  "updated": "2026-12-07",
+  "updated": "2026-12-13",
   "mortgage_rate": {
     "source": "Freddie Mac Primary Mortgage Market Survey",
     "source_url": "https://www.freddiemac.com/pmms",
-    "release_date": "2026-12-03",
-    "rate_30yr": 7.21,
+    "release_date": "2026-12-10",
+    "rate_30yr": 7.23,
     "rate_30yr_prior_week": 7.21,
-    "rate_30yr_year_ago": 6.19,
-    "rate_15yr": 6.5,
-    "found_on": "2026-12-07",
-    "notice": "Mortgage rates reflect the national average reported in Freddie Mac's Primary Mortgage Market Survey released December 3, 2026; your individual rate depends on credit, down payment, and loan type."
+    "rate_30yr_year_ago": 6.22,
+    "rate_15yr": 6.51,
+    "found_on": "2026-12-13",
+    "notice": "Mortgage rates reflect the national average reported in Freddie Mac's Primary Mortgage Market Survey released December 10, 2026; your individual rate depends on credit, down payment, and loan type."
   },
   "rate_history": [
+    {
+      "release_date": "2026-12-10",
+      "rate_30yr": 7.23,
+      "rate_15yr": 6.51
+    },
     {
       "release_date": "2026-12-03",
       "rate_30yr": 7.21,
@@ -37,12 +42,43 @@
   ],
   "months": [
     {
+      "month": "2026-11",
+      "month_label": "November 2026",
+      "found_on": "2026-12-13",
+      "baltimore_metro": {
+        "label": "Baltimore Metro",
+        "headline_label": "Baltimore area",
+        "area_note": "Bright MLS Baltimore Metro: Baltimore City plus Anne Arundel, Baltimore, Carroll, Harford and Howard counties.",
+        "source": "Bright MLS November 2026 Housing Market Report, Baltimore Metro Overview (Bright MLS's own press release on brightmls.com, dated December 9, 2026)",
+        "source_url": "https://www.brightmls.com/press-release/bright-mls-november-2026-housing-market-report",
+        "source_page": "https://www.brightmls.com/marketreports",
+        "release_url": "https://www.globenewswire.com/news-release/2026/12/09/3418510/0/en/bright-mls-november-2026-housing-market-report-home-prices-dip-as-demand-cools-across-the-region.html",
+        "source_mirror_url": "https://www.financialcontent.com/article/gnwcq-2026-12-9-bright-mls-november-2026-housing-market-report-home-prices-dip-as-demand-cools-across-the-region",
+        "found_on": "2026-12-13",
+        "verified_note": "Release route (two-source rule): the official Baltimore Metro PDF link on brightmls.com/marketreports could not be downloaded from the cloud session (image.m.brightmls.com not on the network allowlist). Read word for word on 2026-12-13 from Bright MLS's own release page (brightmls.com/press-release/bright-mls-november-2026-housing-market-report), Baltimore Metro Overview: median $397,265 (-0.7%), 2,205 new purchase contracts (-16.7%), 2,340 new listings (-10.2%), 7,525 active listings (+29.6%), 19 median days on market (two days slower), 28,994 showings (-22.1%). Cross-check: the same median $397,265 (-0.7%), 2,205 (-16.7%), 2,340 (-10.2%) and 7,525 (+29.6%) in web search extracts of the newswire copies (Yahoo Finance / financialcontent / WBAL). Bright's 'New Market Stats: Access Bright's November 2026 Reports' email (12/9) confirms the reports went live; it quotes only Mid-Atlantic figures, no Baltimore numbers to compare.",
+        "median_home_price": 397265,
+        "median_home_price_change_pct": -0.7,
+        "median_home_price_change_text": "down 0.7% from a year ago",
+        "new_purchase_contracts": 2205,
+        "new_purchase_contracts_change_pct": -16.7,
+        "new_listings": 2340,
+        "new_listings_change_pct": -10.2,
+        "active_listings": 7525,
+        "active_listings_change_pct": 29.6,
+        "median_days_on_market": 19,
+        "median_days_on_market_change_text": "two days slower than a year ago",
+        "showings": 28994,
+        "showings_change_pct": -22.1,
+        "notice": "Based on information from Bright MLS's November 2026 Housing Market Report (Baltimore Metro); data is reliable but not guaranteed."
+      }
+    },
+    {
       "month": "2026-10",
       "month_label": "October 2026",
       "found_on": "2026-11-15",
       "county_source_internal": "Maryland REALTORS October 2026 Housing Statistics (Bright MLS data)",
       "county_source_url_internal": "https://www.mdrealtor.org/HousingStats",
-      "county_notice_internal": "Based on information from Bright MLS for October 1, 2026 through October 31, 2026, as published in Maryland REALTORS\u00ae' October 2026 Housing Statistics; data is reliable but not guaranteed.",
+      "county_notice_internal": "Based on information from Bright MLS for October 1, 2026 through October 31, 2026, as published in Maryland REALTORS®' October 2026 Housing Statistics; data is reliable but not guaranteed.",
       "baltimore_metro": {
         "label": "Baltimore Metro",
         "headline_label": "Baltimore area",
