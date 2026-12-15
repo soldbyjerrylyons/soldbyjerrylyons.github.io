@@ -222,7 +222,7 @@ body.lux h3[style*="text-transform:none"], body.lux h2[style*="text-transform:no
 body.lux .section h3{line-height:1.45;}
 body.lux .article-body{margin-left:auto;margin-right:auto;}
 
-body.lux .center .lede{margin-left:auto !important;margin-right:auto !important;}
+body.lux .center .lede, body.lux [style*="text-align:center"] .lede, body.lux .lede[style*="text-align:center"]{margin-left:auto !important;margin-right:auto !important;}
 body.lux .card img{width:100%;aspect-ratio:16/10;height:auto;object-fit:cover;}
 body.lux .card-body span[style*="border-radius"]{border-radius:0 !important;font-weight:500 !important;letter-spacing:.16em !important;}
 body.lux .card-body div[style*="font-size:1.5rem"]{font-weight:400 !important;}
