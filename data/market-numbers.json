@@ -78,7 +78,7 @@
       "found_on": "2026-11-15",
       "county_source_internal": "Maryland REALTORS October 2026 Housing Statistics (Bright MLS data)",
       "county_source_url_internal": "https://www.mdrealtor.org/HousingStats",
-      "county_notice_internal": "Based on information from Bright MLS for October 1, 2026 through October 31, 2026, as published in Maryland REALTORS®' October 2026 Housing Statistics; data is reliable but not guaranteed.",
+      "county_notice_internal": "Based on information from Bright MLS for October 1, 2026 through October 31, 2026, as published in Maryland REALTORS\u00ae' October 2026 Housing Statistics; data is reliable but not guaranteed.",
       "baltimore_metro": {
         "label": "Baltimore Metro",
         "headline_label": "Baltimore area",
@@ -171,28 +171,28 @@
     }
   ],
   "baltimore_metro_weekly": {
-    "week_ending": "December 6, 2026",
+    "week_ending": "December 13, 2026",
     "source": "Bright MLS Weekly Market Report (Baltimore Metro snapshot)",
-    "updated": "2026-12-08",
+    "updated": "2026-12-15",
     "contracts": {
-      "value": 459,
-      "yoy": -20.5,
-      "wow": 14.5
+      "value": 473,
+      "yoy": -11.3,
+      "wow": 3.1
     },
     "new_listings": {
-      "value": 517,
-      "yoy": -14.5,
-      "wow": 57.1
+      "value": 455,
+      "yoy": -5.6,
+      "wow": -12.0
     },
     "active": {
-      "value": 7118,
-      "yoy": 24.6,
-      "wow": -2.1
+      "value": 6931,
+      "yoy": 24.5,
+      "wow": -2.6
     },
     "days": {
-      "value": 56,
+      "value": 51,
       "yoy": 12.0,
-      "wow": 14.0
+      "wow": -5.0
     }
   }
 }
