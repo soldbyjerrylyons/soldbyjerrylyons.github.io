@@ -370,14 +370,16 @@
   (function(){var s=document.getElementById('home-market');if(!s||!window.fetch)return;
     fetch('data/market-numbers.json',{cache:'no-cache'}).then(function(r){return r.json();}).then(function(d){
       var mo=d.months[0],b=mo.baltimore_metro,r=d.mortgage_rate;
-      if(!(b.median_home_price&&b.median_days_on_market&&b.active_listings&&b.notice&&r.rate_30yr&&r.release_date))return;
+      if(!(b.median_home_price&&b.median_days_on_market&&(b.active_listings||b.new_listings)&&b.notice&&r.rate_30yr&&r.release_date))return;
       var set=function(k,v){s.querySelector('[data-m="'+k+'"]').textContent=v;};
       var pct=function(n){return n===0||n==null?'':(n>0?', up ':', down ')+Math.abs(n)+'% from a year ago';};
       set('price','$'+b.median_home_price.toLocaleString('en-US'));
       set('price-l','Median home price'+pct(b.median_home_price_change_pct));
       set('days',b.median_days_on_market);
-      set('active',b.active_listings.toLocaleString('en-US'));
-      set('active-l','Homes for sale'+pct(b.active_listings_change_pct));
+      // some months' reports give no count of homes for sale: show new listings instead
+      var k=b.active_listings?'active_listings':'new_listings';
+      set('active',b[k].toLocaleString('en-US'));
+      set('active-l',(b.active_listings?'Homes for sale':'New listings')+pct(b[k+'_change_pct']));
       set('rate',r.rate_30yr.toFixed(2)+'%');
       var p=r.release_date.split('-'),w=new Date(p[0],p[1]-1,p[2]).toLocaleDateString('en-US',{year:'numeric',month:'long',day:'numeric'});
       set('src','Home numbers: '+mo.month_label+'. '+b.notice+' Mortgage rate: Freddie Mac Primary Mortgage Market Survey, '+w+'. Your own rate depends on your credit, down payment and loan.');
