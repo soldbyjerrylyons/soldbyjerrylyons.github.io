@@ -30,6 +30,8 @@
 - [Baltimore City & County](https://jerrylyonsrealestate.com/site-baltimore.html): homes for sale and local guide
 - [Buy a home](https://jerrylyonsrealestate.com/site-buy.html): search Bright MLS listings
 - [Sell a home](https://jerrylyonsrealestate.com/site-sell.html): the selling process
+- [Maryland home-selling guide](https://jerrylyonsrealestate.com/site-selling-guide.html): prep, pricing, paperwork, costs and a checklist
+- [Seller net calculator](https://jerrylyonsrealestate.com/site-seller-net-calculator.html): estimate of what a seller walks away with
 - [Home value report](https://jerrylyonsrealestate.com/site-home-valuation.html): free estimate (estimate only, not an appraisal), refined with real comparable sales
 - [Market reports](https://jerrylyonsrealestate.com/site-market-reports.html): monthly and weekly Baltimore-area numbers from Bright MLS, plus mortgage rates
 - [First-time buyers](https://jerrylyonsrealestate.com/site-first-time-buyers.html): Maryland first-time buyer guide
