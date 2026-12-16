@@ -431,3 +431,8 @@ body.lux .calc-card .calc-warn{font-size:.82rem;color:rgba(255,255,255,.82);marg
 .calc-total,.calc-card dd{overflow-wrap:anywhere;}
 @media (max-width:600px){ .guide-body .no-print .btn{display:block;text-align:center;margin-bottom:10px;} }
 body.lux .card img[src*="flyer"]{height:auto!important;aspect-ratio:auto;object-fit:contain;}
+/* brokerage name: larger and clearly readable next to Jerry's name */
+body.lux .brand-text span{font-size:.7rem;line-height:1.25;}
+body.lux .brand-text strong + span{font-size:.86rem;font-weight:600;letter-spacing:.07em;}
+@media (max-width:600px){body.lux .brand-text strong + span{font-size:.8rem;letter-spacing:.04em;}}
+.fair-housing .eho{flex:none;vertical-align:middle;}

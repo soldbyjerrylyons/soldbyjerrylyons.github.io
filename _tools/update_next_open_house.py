@@ -38,12 +38,15 @@ def card(s, e, it):
     if it.get("beds"): facts.append(f'{it["beds"]} bd')
     if it.get("baths"): facts.append(f'{it["baths"]} ba')
     facts_html = f'\n          <p style="color:var(--text-soft);font-size:.9rem;margin-top:4px;">{" &bull; ".join(facts)}</p>' if facts else ""
+    # whose listing it is ("listed_by" in open_houses.json: the listing brokerage) and who is hosting
+    by = "Listed by " + html.escape(it["listed_by"]) + ". " if it.get("listed_by") else ""
+    by = f'\n            <p style="color:var(--text-soft);font-size:.82rem;margin-top:6px;">{by}Hosted by Jerry Lyons, Next Step Realty.</p>'
     maps = "https://www.google.com/maps/search/?api=1&query=" + re.sub(r"\s+", "+", it["address"])
     return (
         f'        <div class="card oh-item" data-end="{e.isoformat()}"><div class="card-body">\n'
         f'          <span style="display:inline-block;background:var(--maroon);color:#fff;font-size:.72rem;font-weight:700;letter-spacing:.06em;padding:3px 9px;border-radius:4px;">OPEN HOUSE</span>\n'
         f'          <div style="font-weight:700;color:var(--ink);margin-top:10px;">{when}</div>\n'
-        f'          <div style="font-weight:600;margin-top:2px;">{addr}</div>{facts_html}\n'
+        f'          <div style="font-weight:600;margin-top:2px;">{addr}</div>{facts_html}{by}\n'
         f'          <p style="margin-top:12px;"><a class="btn btn-secondary btn-sm" href="{html.escape(maps)}" target="_blank" rel="noopener">Directions &#8599;</a></p>\n'
         f'        </div></div>'
     )

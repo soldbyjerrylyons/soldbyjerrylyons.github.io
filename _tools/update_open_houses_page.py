@@ -25,7 +25,7 @@ for it in items:
         continue
     g = groups.setdefault(it["address"].strip(), {"dates": [], "info": {}})
     g["dates"].append((s, e))
-    for k in ("price", "beds", "baths", "image"):
+    for k in ("price", "beds", "baths", "image", "listed_by"):
         if it.get(k) and not g["info"].get(k):
             g["info"][k] = it[k]
 cards = sorted(groups.items(), key=lambda kv: min(d[0] for d in kv[1]["dates"]))
@@ -46,6 +46,9 @@ def card(address, g):
     if info.get("beds"): facts.append(f'{info["beds"]} bd')
     if info.get("baths"): facts.append(f'{info["baths"]} ba')
     facts_html = f'\n            <p style="color:var(--text-soft);font-size:.9rem;margin-top:6px;">{" &bull; ".join(facts)}</p>' if facts else ""
+    # whose listing it is ("listed_by" in open_houses.json: the listing brokerage) and who is hosting
+    by = "Listed by " + html.escape(info["listed_by"]) + ". " if info.get("listed_by") else ""
+    by = f'\n            <p style="color:var(--text-soft);font-size:.82rem;margin-top:6px;">{by}Hosted by Jerry Lyons, Next Step Realty.</p>'
     img = ""
     if info.get("image"):
         if not str(info["image"]).startswith("https://"):
@@ -56,7 +59,7 @@ def card(address, g):
         f'        <div class="card oh-card" data-end="{last_end.isoformat()}">\n{img}'
         f'          <div class="card-body">\n'
         f'            <span class="badge">Open House</span>\n'
-        f'            <h3 style="margin:10px 0 8px;">{addr}</h3>\n{lines}{facts_html}\n'
+        f'            <h3 style="margin:10px 0 8px;">{addr}</h3>\n{lines}{facts_html}{by}\n'
         f'            <p style="margin-top:14px;"><a class="btn btn-secondary btn-sm" href="{html.escape(maps)}" target="_blank" rel="noopener">Directions &#8599;</a>'
         f' <a class="btn btn-primary btn-sm" href="#open-house-form">Register</a></p>\n'
         f'          </div>\n        </div>'

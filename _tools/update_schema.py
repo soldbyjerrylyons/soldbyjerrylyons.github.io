@@ -46,7 +46,7 @@ GRAPH = {
         },
         {
             "@type": "Person", "@id": SITE + "#jerry",
-            "name": "Jerry Lyons", "jobTitle": "REALTOR®", "url": SITE + "site-about.html",
+            "name": "Jerry Lyons", "jobTitle": "Real estate agent", "url": SITE + "site-about.html",
             "image": SITE + "jerry-headshot.jpg", "telephone": "(410) 430-3877", "email": "Jerry@nextsteprealtymd.com",
             "worksFor": {"@id": ORG_ID}, "workLocation": {"@type": "Place", "address": ADDRESS},
             "areaServed": AREAS, "sameAs": SAME_AS,

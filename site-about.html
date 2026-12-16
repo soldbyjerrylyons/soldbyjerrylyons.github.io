@@ -94,7 +94,7 @@
       "@type": "Person",
       "@id": "https://jerrylyonsrealestate.com/#jerry",
       "name": "Jerry Lyons",
-      "jobTitle": "REALTOR®",
+      "jobTitle": "Real estate agent",
       "url": "https://jerrylyonsrealestate.com/site-about.html",
       "image": "https://jerrylyonsrealestate.com/jerry-headshot.jpg",
       "telephone": "(410) 430-3877",
@@ -178,7 +178,7 @@
       "name": "Who is Jerry Lyons?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Jerry Lyons is a REALTOR® with Next Step Realty in Timonium, Maryland, licensed in Maryland since 2021. He works with buyers and sellers in Reisterstown, Owings Mills and Baltimore County, and spent 23 years in customer service before real estate."
+        "text": "Jerry Lyons, REALTOR®, is a real estate agent with Next Step Realty in Timonium, Maryland, licensed in Maryland since 2021. He works with buyers and sellers in Reisterstown, Owings Mills and Baltimore County, and spent 23 years in customer service before real estate."
       }
     },
     {
@@ -325,7 +325,7 @@
         <div class="faq-list">
           <details>
             <summary>Who is Jerry Lyons?</summary>
-            <p>Jerry Lyons is a REALTOR&reg; with Next Step Realty in Timonium, Maryland, licensed in Maryland since 2021. He works with buyers and sellers in Reisterstown, Owings Mills and Baltimore County, and spent 23 years in customer service before real estate.</p>
+            <p>Jerry Lyons, REALTOR&reg;, is a real estate agent with Next Step Realty in Timonium, Maryland, licensed in Maryland since 2021. He works with buyers and sellers in Reisterstown, Owings Mills and Baltimore County, and spent 23 years in customer service before real estate.</p>
           </details>
           <details>
             <summary>What areas does Jerry Lyons serve?</summary>
@@ -353,12 +353,12 @@
         <h2>Let's Talk Real Estate.</h2>
         <form id="footer-contact-form">
           <div class="form-row">
-            <input type="text" name="name" placeholder="Full Name" required>
-            <input type="tel" name="phone" placeholder="Phone Number">
+            <input type="text" name="name" placeholder="Full Name" aria-label="Full Name" required>
+            <input type="tel" name="phone" placeholder="Phone Number" aria-label="Phone Number">
           </div>
           <div class="form-row">
-            <input type="email" name="email" placeholder="Email Address" required>
-            <select name="footer-intent">
+            <input type="email" name="email" placeholder="Email Address" aria-label="Email Address" required>
+            <select name="footer-intent" aria-label="What are you interested in?">
               <option value="Website Buyer Lead">I'm interested in buying a home</option>
               <option value="Website Seller Lead">I'm interested in selling a home</option>
               <option value="Website Buyer Lead, Investor Lead">I'm interested in buying and selling</option>
@@ -367,8 +367,8 @@
               <option value="General Inquiry">Other reason to contact Jerry</option>
             </select>
           </div>
-          <textarea name="message" rows="3" placeholder="Your Message"></textarea>
-          <label class="consent"><input type="checkbox" name="consent" value="yes" required> I agree to be contacted by Jerry Lyons / Next Step Realty by phone, email, and text about my inquiry. Message/data rates may apply; reply STOP to opt out anytime.</label>
+          <textarea name="message" rows="3" placeholder="Your Message" aria-label="Your Message"></textarea>
+          <label class="consent"><input type="checkbox" name="consent" value="yes" required> I agree to be contacted by Jerry Lyons / Next Step Realty by phone, email, and text about my inquiry. Message/data rates may apply; reply STOP to opt out anytime. Consent is not required to buy, sell or rent.</label>
           <button type="submit" class="btn btn-primary">Send a Message</button>
         </form>
         <div class="confirm-box">
@@ -421,12 +421,7 @@
       </div>
       <div class="footer-bottom">
         <div class="fair-housing">
-          <svg width="22" height="22" viewBox="0 0 100 100" aria-label="Equal Housing Opportunity logo">
-            <path d="M50 4 L96 40 L82 40 L82 96 L18 96 L18 40 L4 40 Z" fill="#8a8a86"/>
-            <rect x="33" y="50" width="34" height="34" fill="#141414"/>
-            <rect x="47" y="50" width="6" height="34" fill="#8a8a86"/>
-            <rect x="33" y="64" width="34" height="6" fill="#8a8a86"/>
-          </svg>
+          <svg class="eho" width="28" height="28" viewBox="0 0 100 100" role="img" aria-label="Equal Housing Opportunity logo"><path fill="#d8d8d8" fill-rule="evenodd" d="M50 5 97 30V46H89V94H11V46H3V30ZM50 20 21 36V83H79V36Z"/><path fill="#d8d8d8" d="M33 42H67V53H33ZM33 61H67V72H33Z"/></svg>
           Equal Housing Opportunity
           <span style="margin-left:10px;">REALTOR&reg;</span>
         </div>
@@ -469,9 +464,9 @@
         <span class="eyebrow">Last step</span>
         <h3>Where should I send your answer?</h3>
         <form id="quiz-contact-form">
-          <div><label>Name</label><input type="text" name="name" required></div>
-          <div class="form-row"><div><label>Email</label><input type="email" name="email" required></div><div><label>Phone</label><input type="tel" name="phone" required></div></div>
-          <label class="consent"><input type="checkbox" required> I agree to be contacted by Jerry Lyons / Next Step Realty by phone, email, and text about my inquiry. Message/data rates may apply; reply STOP to opt out anytime.</label>
+          <div><label>Name</label><input aria-label="Name" type="text" name="name" required></div>
+          <div class="form-row"><div><label>Email</label><input aria-label="Email" type="email" name="email" required></div><div><label>Phone</label><input aria-label="Phone" type="tel" name="phone" required></div></div>
+          <label class="consent"><input type="checkbox" name="consent" value="yes" required> I agree to be contacted by Jerry Lyons / Next Step Realty by phone, email, and text about my inquiry. Message/data rates may apply; reply STOP to opt out anytime. Consent is not required to buy, sell or rent.</label>
           <button type="submit" class="btn btn-primary btn-block">See My Next Step</button>
         </form>
         <button type="button" class="quiz-back" data-back="2">&larr; Back</button>
