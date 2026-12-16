@@ -11,6 +11,7 @@ Same open_houses.json as update_next_open_house.py (one entry per open house dat
 usage: python3 _tools/update_open_houses_page.py   (from the website repo root)
 """
 import datetime, html, json, re, sys
+from pathlib import Path
 
 PAGE = "site-open-houses.html"
 items = json.load(open("_tools/open_houses.json", encoding="utf-8"))
@@ -47,7 +48,11 @@ def card(address, g):
     if info.get("baths"): facts.append(f'{info["baths"]} ba')
     facts_html = f'\n            <p style="color:var(--text-soft);font-size:.9rem;margin-top:6px;">{" &bull; ".join(facts)}</p>' if facts else ""
     # whose listing it is ("listed_by" in open_houses.json: the listing brokerage) and who is hosting
-    by = "Listed by " + html.escape(info["listed_by"]) + ". " if info.get("listed_by") else ""
+    # listing brokerage: from the entry, else _tools/listing_brokerages.json (survives open_houses.json being rewritten)
+    _lb = Path(__file__).with_name("listing_brokerages.json")
+    _lb = json.loads(_lb.read_text(encoding="utf-8")) if _lb.exists() else {}
+    listed = info.get("listed_by") or _lb.get(address.strip())
+    by = "Listed by " + html.escape(listed) + ". " if listed else ""
     by = f'\n            <p style="color:var(--text-soft);font-size:.82rem;margin-top:6px;">{by}Hosted by Jerry Lyons, Next Step Realty.</p>'
     img = ""
     if info.get("image"):

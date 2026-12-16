@@ -13,6 +13,7 @@ Writes site-index.html <!-- NEXT-OPEN-HOUSE:START/END --> and copies it to index
 usage: python3 _tools/update_next_open_house.py   (from the website repo root)
 """
 import datetime, html, json, re, shutil, sys
+from pathlib import Path
 
 items = json.load(open("_tools/open_houses.json", encoding="utf-8"))
 now = datetime.datetime.now(datetime.timezone.utc)
@@ -39,7 +40,11 @@ def card(s, e, it):
     if it.get("baths"): facts.append(f'{it["baths"]} ba')
     facts_html = f'\n          <p style="color:var(--text-soft);font-size:.9rem;margin-top:4px;">{" &bull; ".join(facts)}</p>' if facts else ""
     # whose listing it is ("listed_by" in open_houses.json: the listing brokerage) and who is hosting
-    by = "Listed by " + html.escape(it["listed_by"]) + ". " if it.get("listed_by") else ""
+    # listing brokerage: from the entry, else _tools/listing_brokerages.json (survives open_houses.json being rewritten)
+    _lb = Path(__file__).with_name("listing_brokerages.json")
+    _lb = json.loads(_lb.read_text(encoding="utf-8")) if _lb.exists() else {}
+    listed = it.get("listed_by") or _lb.get(it["address"].strip())
+    by = "Listed by " + html.escape(listed) + ". " if listed else ""
     by = f'\n            <p style="color:var(--text-soft);font-size:.82rem;margin-top:6px;">{by}Hosted by Jerry Lyons, Next Step Realty.</p>'
     maps = "https://www.google.com/maps/search/?api=1&query=" + re.sub(r"\s+", "+", it["address"])
     return (
