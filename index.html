@@ -253,6 +253,8 @@
   </header>
 
   <section class="lux-hero" style="background-image:url('https://images.unsplash.com/photo-1556912172-45b7abe8b7e1?fm=jpg&q=72&w=2000&auto=format&fit=crop');">
+    <div class="lux-slides" aria-hidden="true"></div>
+    <button type="button" class="lux-pause" hidden aria-label="Pause background photos">&#10074;&#10074;</button>
     <div class="container">
       <p class="lux-kicker">Reisterstown &middot; Owings Mills &middot; Baltimore County</p>
       <h1><span>Real Answers.</span> <span>One Agent.</span></h1>
@@ -263,6 +265,24 @@
       </div>
     </div>
   </section>
+
+  <script>
+  // Slow-moving top photos. Skipped for visitors who ask for less motion or less data; the pause button stops them.
+  (function(){var h=document.querySelector('.lux-hero'),w=h&&h.querySelector('.lux-slides'),b=h&&h.querySelector('.lux-pause');
+    if(!w||matchMedia('(prefers-reduced-motion: reduce)').matches||(navigator.connection&&navigator.connection.saveData))return;
+    addEventListener('load',function(){
+      var size=innerWidth<700?1000:2000,q='?fm=jpg&q=72&w='+size+'&auto=format&fit=crop',u='https://images.unsplash.com/photo-';
+      var list=['1556912172-45b7abe8b7e1','1600210492486-724fe5c67fb0'],ready=0,i=0,timer;
+      list.forEach(function(id){var im=new Image();im.onload=function(){ready++;if(ready===list.length)start();};im.src=u+id+q;});
+      function show(n){[].forEach.call(w.children,function(c,k){c.classList.toggle('on',k===n);});}
+      function run(){timer=setInterval(function(){i=(i+1)%list.length;show(i);},8000);}
+      function start(){list.forEach(function(id){var d=document.createElement('div');d.style.backgroundImage='url("'+u+id+q+'")';w.appendChild(d);});
+        show(0);run();b.hidden=false;
+        b.addEventListener('click',function(){var off=h.classList.toggle('paused');if(off)clearInterval(timer);else run();
+          b.innerHTML=off?'&#9654;':'&#10074;&#10074;';b.setAttribute('aria-label',off?'Play background photos':'Pause background photos');});}
+    });
+  })();
+  </script>
 
   <!-- NEXT-OPEN-HOUSE:START -->
   <section class="section" id="next-open-house" style="padding:34px 0;">
@@ -306,7 +326,7 @@
     </div>
   </section>
 
-  <section class="lux-about">
+  <section class="lux-about lux-about-wide">
     <div class="lux-about-text">
       <h2>Jerry Lyons</h2>
       <p class="lux-italic">I've been licensed in Maryland since 2021, after 23 years in customer service. That's still how I work: quick replies, plain explanations, and fewer surprises. You work with me directly, from the first conversation to settlement, using Bright MLS data to support my pricing advice.</p>
@@ -327,6 +347,57 @@
         <div><strong>2021</strong><span>Licensed in Maryland</span></div>
         <div><strong>23 Years</strong><span>In customer service first</span></div>
         <div><strong>One Agent</strong><span>From first call to settlement</span></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section lux-market" id="home-market" hidden>
+    <div class="container lux-center">
+      <h2>The Market Right Now</h2>
+      <p class="lux-italic lux-narrow">Baltimore area numbers, updated every month.</p>
+      <div class="lux-stats lux-stats-4">
+        <div><strong data-m="price"></strong><span data-m="price-l"></span></div>
+        <div><strong data-m="days"></strong><span>Median days on market</span></div>
+        <div><strong data-m="active"></strong><span data-m="active-l"></span></div>
+        <div><strong data-m="rate"></strong><span>Average 30-year fixed rate, U.S.</span></div>
+      </div>
+      <p style="margin-top:34px;"><a class="btn btn-ghost" href="site-market-reports.html">See the Full Report</a></p>
+      <p class="lux-note" data-m="src"></p>
+    </div>
+  </section>
+  <script>
+  // Numbers come from data/market-numbers.json (the shared record). If it can't be read, the section stays hidden.
+  (function(){var s=document.getElementById('home-market');if(!s||!window.fetch)return;
+    fetch('data/market-numbers.json',{cache:'no-cache'}).then(function(r){return r.json();}).then(function(d){
+      var mo=d.months[0],b=mo.baltimore_metro,r=d.mortgage_rate;
+      if(!(b.median_home_price&&b.median_days_on_market&&b.active_listings&&b.notice&&r.rate_30yr&&r.release_date))return;
+      var set=function(k,v){s.querySelector('[data-m="'+k+'"]').textContent=v;};
+      var pct=function(n){return n===0||n==null?'':(n>0?', up ':', down ')+Math.abs(n)+'% from a year ago';};
+      set('price','$'+b.median_home_price.toLocaleString('en-US'));
+      set('price-l','Median home price'+pct(b.median_home_price_change_pct));
+      set('days',b.median_days_on_market);
+      set('active',b.active_listings.toLocaleString('en-US'));
+      set('active-l','Homes for sale'+pct(b.active_listings_change_pct));
+      set('rate',r.rate_30yr.toFixed(2)+'%');
+      var p=r.release_date.split('-'),w=new Date(p[0],p[1]-1,p[2]).toLocaleDateString('en-US',{year:'numeric',month:'long',day:'numeric'});
+      set('src','Home numbers: '+mo.month_label+'. '+b.notice+' Mortgage rate: Freddie Mac Primary Mortgage Market Survey, '+w+'. Your own rate depends on your credit, down payment and loan.');
+      s.hidden=false;
+    }).catch(function(){});
+  })();
+  </script>
+
+  <section class="lux-banner lux-banner-tall" style="background-image:url('https://images.unsplash.com/photo-1782594700873-bbeefef37e11?fm=jpg&q=72&w=2000&auto=format&fit=crop');">
+    <div class="container">
+      <div>
+        <span class="eyebrow">For Homeowners</span>
+        <h2>Thinking of Selling?</h2>
+        <p class="lux-italic">See an instant estimate, work out what you could walk away with, and read the steps from first call to settlement. Free, no obligation.</p>
+        <div class="lux-btns">
+          <a class="btn btn-solid-light" href="site-home-valuation.html">My Home's Value</a>
+          <a class="btn btn-ghost-light" href="site-seller-net-calculator.html">Net Calculator</a>
+          <a class="btn btn-ghost-light" href="site-selling-guide.html">Selling Guide</a>
+        </div>
+        <p class="lux-fine">Home values and calculator results are estimates only, not an appraisal or a settlement statement. Stock photo.</p>
       </div>
     </div>
   </section>
@@ -369,17 +440,6 @@
         </a>
       </div>
       <p class="lux-note">Home and community photos on this page are stock images for illustration only. They do not show my listings or the communities named.</p>
-    </div>
-  </section>
-
-  <section class="lux-banner" style="background-image:url('https://images.unsplash.com/photo-1782594700873-bbeefef37e11?fm=jpg&q=72&w=2000&auto=format&fit=crop');">
-    <div class="container">
-      <div>
-        <span class="eyebrow">For Homeowners</span>
-        <h2>What's Your Home Worth?</h2>
-        <p class="lux-italic">Get an instant automated estimate, then I'll personally refine it using recent Bright MLS sales near you. No obligation. Estimate only, not an appraisal.</p>
-      </div>
-      <a class="btn btn-ghost-light" href="site-home-valuation.html">Get My Home Value</a>
     </div>
   </section>
 

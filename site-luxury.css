@@ -437,3 +437,40 @@ body.lux .brand-text strong + span{font-size:.86rem;font-weight:600;letter-spaci
 @media (max-width:600px){body.lux .brand-text strong + span{font-size:.8rem;letter-spacing:.04em;}}
 .fair-housing .eho{flex:none;vertical-align:middle;}
 @media (max-width:600px){body.lux .btn-primary + .btn-outline{margin-left:0!important;margin-top:10px;}}
+
+/* homepage upgrade, December 2026: wider portrait, market numbers, seller banner */
+.lux-about-wide{position:relative;max-width:1360px;grid-template-columns:minmax(0,1fr) minmax(0,40%);gap:80px;padding:40px 40px 90px;overflow:hidden;}
+.lux-about-wide::before{content:"";position:absolute;left:24px;bottom:30px;width:400px;height:400px;background:url(logo-mark-black.svg) center/contain no-repeat;opacity:.035;pointer-events:none;}
+.lux-about-wide .lux-about-text{position:relative;max-width:560px;justify-self:end;}
+.lux-about-wide .lux-about-photo{aspect-ratio:4/5;max-height:660px;width:100%;background-position:center top;}
+.lux-market{background:#f5f5f5;}
+.lux-market[hidden]{display:none;}
+.lux-stats-4{grid-template-columns:repeat(4,1fr);max-width:1060px;}
+.lux-market .lux-note{max-width:820px;margin-left:auto;margin-right:auto;}
+.lux-banner-tall{min-height:540px;align-items:center;}
+.lux-banner-tall .container{padding-top:60px;padding-bottom:60px;}
+.lux-banner-tall::before{background:linear-gradient(90deg,rgba(0,0,0,.74) 0,rgba(0,0,0,.52) 55%,rgba(0,0,0,.25) 100%);}
+.lux-banner-tall .lux-btns{display:flex;flex-wrap:wrap;gap:12px;margin-top:26px;}
+body.lux .btn-solid-light{background:#fff;color:#111;border:1px solid #fff;}
+body.lux .btn-solid-light:hover{background:transparent;color:#fff;}
+.lux-banner-tall .lux-fine{color:#fff;font-size:.75rem;margin:20px 0 0;max-width:560px;}
+.lux-reviews.lux-grey{background:#fff;}
+@media (max-width:900px){.lux-about-wide{gap:34px;padding:30px 24px 60px;}.lux-stats-4{grid-template-columns:repeat(2,1fr);row-gap:26px;}.lux-stats-4 div:nth-child(2){border-right:1px solid var(--line);}}
+@media (max-width:600px){
+  .lux-about-wide{grid-template-columns:1fr;padding:0 0 50px;gap:26px;}
+  .lux-about-wide .lux-about-photo{order:-1;width:100%;max-height:none;aspect-ratio:5/5;}
+  .lux-about-wide .lux-about-text{justify-self:start;padding:0 24px;}
+  .lux-about-wide::before{width:260px;height:260px;}
+  .lux-stats-4 strong{font-size:1.25rem;} .lux-stats-4 div:nth-child(odd){border-left:0;} .lux-stats-4 div:nth-child(2){border-right:0;}
+  .lux-banner-tall{min-height:440px;}
+  .lux-banner-tall .lux-btns{flex-direction:column;align-items:flex-start;gap:10px;} .lux-banner-tall .lux-btns .btn{width:230px;text-align:center;}
+}
+.lux-slides,.lux-slides div{position:absolute;inset:0;}
+.lux-slides{overflow:hidden;}
+.lux-slides div{background-size:cover;background-position:center;opacity:0;transition:opacity 1.8s ease;animation:lux-drift 16s ease-in-out infinite alternate;}
+.lux-slides div.on{opacity:1;}
+@keyframes lux-drift{from{transform:scale(1);}to{transform:scale(1.08);}}
+.lux-hero::before{z-index:1;} .lux-hero .container{z-index:2;}
+.lux-hero.paused .lux-slides div{animation-play-state:paused;}
+.lux-pause{position:absolute;left:20px;bottom:18px;z-index:3;width:36px;height:36px;border:1px solid rgba(255,255,255,.7);background:rgba(0,0,0,.35);color:#fff;font-size:.7rem;cursor:pointer;}
+.lux-pause[hidden]{display:none;}
