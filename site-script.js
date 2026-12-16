@@ -6,8 +6,9 @@
 //      agent-assignment and automation rules.
 //   2. Formspree, which forwards a plain-text copy to Jerry's FUB lead-capture
 //      email as a backup safety net in case the relay is ever down.
-// Both are fire-and-forget: a failure in one never blocks the other, and never
-// blocks the on-page "thanks" confirmation the visitor sees.
+// A failure in one never blocks the other. Each one reports true (it arrived)
+// or false, and the visitor only sees "thanks" when at least one arrived. If
+// both fail, the form stays filled in and asks them to call or text Jerry.
 
 var FORMSPREE_ENDPOINT = 'https://formspree.io/f/mbdnozpq';
 
@@ -87,7 +88,7 @@ function sendToFormspree(formData) {
     body: formData,
     headers: { 'Accept': 'application/json' },
     keepalive: true
-  }).catch(function () { /* non-fatal */ });
+  }).then(function (response) { return response.ok; }).catch(function () { return false; });
 }
 
 // Waits for the lead requests (max a few seconds), then opens the thank-you page.
@@ -96,6 +97,44 @@ function goToThankYou(url, promises) {
   function go() { if (!done) { done = true; window.location.href = url; } }
   Promise.all(promises.map(function (p) { return Promise.resolve(p).catch(function () {}); })).then(go);
   setTimeout(go, 4000);
+}
+
+// True once the lead has arrived somewhere. Gives a slow second copy up to 3
+// more seconds to finish. False when every copy failed or nothing answered in 20 seconds.
+function leadArrived(promises) {
+  return new Promise(function (resolve) {
+    var anyArrived = false;
+    var checks = promises.map(function (p) {
+      return Promise.resolve(p).then(function (ok) {
+        if (ok && !anyArrived) { anyArrived = true; setTimeout(function () { resolve(true); }, 3000); }
+      }).catch(function () {});
+    });
+    Promise.all(checks).then(function () { resolve(anyArrived); });
+    setTimeout(function () { resolve(anyArrived); }, 20000);
+  });
+}
+
+// Both copies failed: say so, and give the visitor a way to reach Jerry now.
+function showLeadError(form) {
+  var box = form.querySelector('.lead-send-error');
+  if (!box) {
+    box = document.createElement('p');
+    box.className = 'lead-send-error';
+    box.setAttribute('role', 'alert');
+    box.style.cssText = 'margin:14px 0 0;padding:12px 14px;border:1px solid #b3261e;background:#fff;color:#8c1d18;font-weight:600;line-height:1.5';
+    box.innerHTML = 'Your message did not go through. Please <a href="tel:+14104303877" style="color:#8c1d18;text-decoration:underline">call</a> or <a href="sms:+14104303877" style="color:#8c1d18;text-decoration:underline">text</a> Jerry at (410) 430-3877, or try again.';
+    form.appendChild(box);
+  }
+  box.style.display = 'block';
+}
+
+// Locks the button while a form sends, so one click makes one lead.
+function setSending(form, sending) {
+  var btn = form.querySelector('button[type="submit"]');
+  if (sending) { var old = form.querySelector('.lead-send-error'); if (old) old.style.display = 'none'; }
+  if (!btn) return;
+  if (sending) { btn.dataset.label = btn.textContent; btn.textContent = 'Sending…'; } else if (btn.dataset.label) { btn.textContent = btn.dataset.label; }
+  btn.disabled = sending;
 }
 
 // Reads every field out of a form into a plain object.
@@ -108,11 +147,10 @@ function collectFormValues(form) {
   return values;
 }
 
-// Sends a lead straight to Follow Up Boss via the relay. Non-blocking and
-// silently no-ops if the relay isn't configured yet or the request fails —
-// the Formspree backup still covers the lead either way.
+// Sends a lead to Follow Up Boss via the relay, which saves it first. Resolves
+// to true only when the relay says it has the lead.
 function sendToFUB(formType, tagsCsv, values, pageUrl) {
-  if (!FUB_RELAY_URL || FUB_RELAY_URL.indexOf('REPLACE-WITH') !== -1) return;
+  if (!FUB_RELAY_URL || FUB_RELAY_URL.indexOf('REPLACE-WITH') !== -1) return Promise.resolve(false);
 
   var name = values.name || '';
   var firstName = values.firstName || '';
@@ -151,7 +189,11 @@ function sendToFUB(formType, tagsCsv, values, pageUrl) {
     headers: { 'Content-Type': 'application/json' },
     body: JSON.stringify(payload),
     keepalive: true
-  }).catch(function () { /* non-fatal; Formspree backup still covers this lead */ });
+  }).then(function (response) {
+    return response.json().catch(function () { return {}; }).then(function (body) {
+      return Boolean((response.ok && body.ok) || body.leadSaved);
+    });
+  }).catch(function () { return false; });
 }
 
 document.addEventListener('DOMContentLoaded', function () {
@@ -230,13 +272,11 @@ document.addEventListener('DOMContentLoaded', function () {
 
       // Forms with data-thank-you go to their thank-you page (where the ad
       // "Lead" conversion fires); the rest keep the on-page confirmation.
-      if (form.dataset.thankYou) {
-        var btn = form.querySelector('button[type="submit"]');
-        if (btn) { btn.disabled = true; btn.textContent = 'Sending…'; }
-        goToThankYou(form.dataset.thankYou, [fubSent, backupSent]);
-        return;
-      }
-      backupSent.finally(function () {
+      setSending(form, true);
+      leadArrived([fubSent, backupSent]).then(function (ok) {
+        if (!ok) { setSending(form, false); showLeadError(form); return; }
+        if (form.dataset.thankYou) { window.location.href = form.dataset.thankYou; return; }
+        setSending(form, false);
         form.style.display = 'none';
         if (confirmBox) confirmBox.style.display = 'block';
       });
@@ -325,14 +365,17 @@ document.addEventListener('DOMContentLoaded', function () {
 
         var values = collectFormValues(quizForm);
         values.timeline = state.timeline || '';
-        sendToFUB('quiz', state.intent || 'General Inquiry', values);
+        setSending(quizForm, true);
+        var quizSent = sendToFUB('quiz', state.intent || 'General Inquiry', values);
 
         var formData = new FormData(quizForm);
         formData.append('_subject', 'New Website Lead: Quiz (' + (state.intentLabel || 'General Inquiry') + ')');
         formData.append('intent', state.intent || '');
         formData.append('timeline', state.timeline || '');
 
-        sendToFormspree(formData).finally(function () {
+        leadArrived([quizSent, sendToFormspree(formData)]).then(function (ok) {
+          setSending(quizForm, false);
+          if (!ok) { showLeadError(quizForm); return; }
           goToStep(4);
         });
       });
@@ -351,9 +394,10 @@ document.addEventListener('DOMContentLoaded', function () {
       var formData = new FormData(footerForm);
       formData.append('_subject', 'New Website Lead: Footer Form (' + intent + ')');
 
-      sendToFUB('footer-contact', intent, values);
-
-      sendToFormspree(formData).finally(function () {
+      setSending(footerForm, true);
+      leadArrived([sendToFUB('footer-contact', intent, values), sendToFormspree(formData)]).then(function (ok) {
+        setSending(footerForm, false);
+        if (!ok) { showLeadError(footerForm); return; }
         footerForm.style.display = 'none';
         if (confirmBox) confirmBox.style.display = 'block';
       });
@@ -404,7 +448,11 @@ document.addEventListener('DOMContentLoaded', function () {
         method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(payload)
       }).then(function (response) {
         return response.json().catch(function () { return {}; }).then(function (body) {
-          if (!response.ok || !body.ok) throw new Error(body.error || 'We could not complete the report.');
+          if (!response.ok || !body.ok) {
+            var failed = new Error(body.error || 'We could not complete the report.');
+            failed.leadSaved = Boolean(body.leadSaved);
+            throw failed;
+          }
           return body;
         });
       }).then(function (report) {
@@ -440,9 +488,18 @@ document.addEventListener('DOMContentLoaded', function () {
         sendToFormspree(formData); // FUB already has the structured lead
       }).catch(function (error) {
         status.className = 'valuation-status error';
-        status.textContent = error.message || 'We could not complete the report. Please verify the address or call Jerry at (410) 430-3877.';
-        submitButton.disabled = false;
-        submitButton.textContent = originalLabel;
+        function finish(text) {
+          status.textContent = text;
+          submitButton.disabled = false;
+          submitButton.textContent = originalLabel;
+        }
+        // No estimate, but Jerry still has the request.
+        var received = ' Jerry received your request. You can also call or text him at (410) 430-3877.';
+        var failText = error instanceof TypeError ? 'We could not reach the estimate service.' : (error.message || 'We could not complete the report.');
+        if (error.leadSaved) { finish(failText + received); return; }
+        sendToFormspree(formData).then(function (ok) {
+          finish(ok ? failText + received : 'Your request did not go through. Please call or text Jerry at (410) 430-3877.');
+        });
       });
     });
   }
