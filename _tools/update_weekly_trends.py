@@ -80,7 +80,7 @@ def block(week, r):
         <div class="stat"><div class="num">{r['active']['value']:,}</div><div class="lbl">Homes for sale ({pct(r['active']['yoy'])} from a year ago)</div></div>
         <div class="stat"><div class="num">{d['value']} days</div><div class="lbl">Median time to contract ({days_note})</div></div>
       </div>
-      <p style="margin-top:16px;color:var(--text-soft);font-size:.85rem;text-transform:none;">Baltimore area = Bright MLS Baltimore Metro (Baltimore City plus Anne Arundel, Baltimore, Carroll, Harford and Howard counties). One week of data moves around more than a month does; the monthly snapshot above is the steadier read. Based on information from Bright MLS's Weekly Market Report for the week ending {week}; data is reliable but not guaranteed.</p>
+      <p style="margin-top:16px;color:var(--text-soft);font-size:.85rem;text-transform:none;">Baltimore area = Bright MLS Baltimore Metro (Baltimore City plus Anne Arundel, Baltimore, Carroll, Harford and Howard counties). Median time to contract is a different measure from the monthly days on market. One week of data also moves around more than a month does; the monthly snapshot above is the steadier read. Based on information from Bright MLS's Weekly Market Report for the week ending {week}; data is reliable but not guaranteed.</p>
     </div>
   </section>
   {END}"""
