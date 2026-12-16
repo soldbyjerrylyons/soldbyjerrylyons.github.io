@@ -34,7 +34,7 @@ GRAPH = {
         {
             "@type": "RealEstateAgent", "@id": SITE + "#agent",
             "name": "Jerry Lyons", "alternateName": "Jerry Lyons, REALTOR®",
-            "description": "Maryland real estate agent (REALTOR®) with Next Step Realty, helping home buyers and sellers in Reisterstown, Owings Mills and Baltimore County, mostly in the $350,000 to $500,000 range. Licensed in Maryland since 2021, after 23 years in customer service.",
+            "description": "Maryland real estate agent (REALTOR®) with Next Step Realty, helping home buyers and sellers in Reisterstown, Owings Mills and Baltimore County. Licensed in Maryland since 2021, after 23 years in customer service.",
             "url": SITE, "image": SITE + "jerry-headshot.jpg",
             "telephone": "(410) 430-3877", "email": "Jerry@nextsteprealtymd.com",
             "address": ADDRESS, "areaServed": AREAS,

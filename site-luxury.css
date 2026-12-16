@@ -250,3 +250,17 @@ body.lux .btn-solid-light:hover{background:transparent;color:#fff;}
   body.lux .nav-wrap{gap:8px;padding-left:12px;padding-right:12px;}
   body.lux .nav-phone{letter-spacing:0;}
 }
+
+/* Logo mark (swap the SVG file to change the logo) */
+body.lux .brand::before{content:"";border:0;width:46px;height:46px;background:url(logo-mark-white.svg) center/contain no-repeat;}
+.lux-mono{border:0;width:56px;height:56px;background:url(logo-mark-white.svg) center/contain no-repeat;}
+body.lux .headshot-frame img{max-height:640px;object-position:center top;}
+@media (max-width:680px){body.lux .brand::before{width:38px;height:38px;}}
+body.lux .brand-text strong{font-family:'EB Garamond',Georgia,serif;font-weight:500;font-size:1.3rem;line-height:1.1;letter-spacing:.06em;}
+@media (max-width:680px){body.lux .brand-text strong{font-size:1.1rem;letter-spacing:.04em;}}
+.lux-mono{background-image:url(logo-mark-black.svg);}
+@media (min-width:1181px) and (max-width:1340px){
+  body.lux .site-header .brand::before{width:38px;height:38px;}
+  body.lux .site-header .container,body.lux .site-header .nav-wrap{padding-left:20px;padding-right:20px;}
+  body.lux .site-header nav a{letter-spacing:.03em;}
+}
