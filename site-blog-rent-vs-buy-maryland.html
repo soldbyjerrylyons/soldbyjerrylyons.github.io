@@ -180,7 +180,8 @@
         <img class="brand-avatar" src="jerry-headshot.jpg" alt="Jerry Lyons">
         <span class="brand-text"><strong>Jerry Lyons</strong><span>Next Step Realty</span><span>Office (443) 901-2200</span></span>
       </a>
-      <nav class="main-nav">
+      <nav class="lux-nav" aria-label="Main"><a href="site-sell.html">Sell</a><a href="site-buy.html">Buy</a><a href="site-market-reports.html">Market Reports</a><a href="site-about.html">About</a></nav>
+      <nav class="main-nav" aria-label="All pages">
         <a href="site-index.html">Home</a>
         <a href="site-sell.html">Sell</a>
         <a href="site-buy.html">Buy</a>
@@ -190,12 +191,16 @@
         <a href="site-market-reports.html">Market Reports</a>
         <a href="site-reviews.html">Reviews</a>
         <a href="site-about.html">About</a>
+        <a href="site-communities.html">Communities</a>
+        <a href="site-blog.html">Guides</a>
+        <a href="site-home-valuation.html">Home Value</a>
+        <a href="site-contact.html">Contact</a>
       </nav>
       <div class="nav-cta">
         <a class="nav-phone" href="tel:+14104303877">(410) 430-3877</a>
         <a class="btn btn-primary btn-sm" href="site-home-valuation.html">What's My Home Worth?</a>
       </div>
-      <button class="menu-toggle" aria-label="Menu">&#9776;</button>
+      <button class="menu-toggle" aria-label="Menu" aria-expanded="false"><span>Menu</span>&#9776;</button>
     </div>
   </header>
 
@@ -330,7 +335,7 @@
           </div>
           <textarea name="message" rows="3" placeholder="Your Message"></textarea>
           <label class="consent"><input type="checkbox" name="consent" value="yes" required> I agree to be contacted by Jerry Lyons / Next Step Realty by phone, email, and text about my inquiry. Message/data rates may apply; reply STOP to opt out anytime.</label>
-          <button type="submit" class="btn btn-primary">Send Us a Message</button>
+          <button type="submit" class="btn btn-primary">Send a Message</button>
         </form>
         <div class="confirm-box">
           <h4>Message sent!</h4>
@@ -446,7 +451,7 @@
     </div>
   </div>
 <script>
-(function(){var h=document.querySelector('header.site-header');function f(){h.classList.toggle('scrolled',window.scrollY>40);}window.addEventListener('scroll',f,{passive:true});f();})();
+(function(){var h=document.querySelector('header.site-header');function f(){h.classList.toggle('scrolled',window.scrollY>40);}window.addEventListener('scroll',f,{passive:true});f();var m=h.querySelector('.menu-toggle'),n=h.querySelector('.main-nav');function a(){m.setAttribute('aria-expanded',n.style.display==='flex');}function x(){if(n.style.display==='flex'){n.style.display='none';a();}}m.addEventListener('click',function(){setTimeout(a,0);});document.addEventListener('keydown',function(e){if(e.key==='Escape')x();});document.addEventListener('click',function(e){if(!h.contains(e.target))x();});a();})();
 </script>
 <script src="site-script.js"></script>
 <!-- Website AI chat (Claude): answers on Jerry's behalf; leads go to Follow Up Boss via the lead relay. Source: Jerry Lyons Website/chat-agent. -->

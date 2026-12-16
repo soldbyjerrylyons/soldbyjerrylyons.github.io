@@ -25,7 +25,7 @@
   }
 
   var css = '' +
-    '.jlc-btn{position:fixed;bottom:20px;' + POSITION + ':20px;z-index:2147483000;width:60px;height:60px;border-radius:50%;border:0;background:#8c252c;color:#fff;box-shadow:0 6px 20px rgba(0,0,0,.25);cursor:pointer;display:flex;align-items:center;justify-content:center}' +
+    '.jlc-btn{position:fixed;bottom:20px;' + POSITION + ':20px;z-index:2147483000;width:60px;height:60px;border-radius:50%;border:0;background:#111111;color:#fff;box-shadow:0 6px 20px rgba(0,0,0,.25);cursor:pointer;display:flex;align-items:center;justify-content:center}' +
     '.jlc-btn svg{width:28px;height:28px}' +
     '.jlc-panel{position:fixed;bottom:92px;' + POSITION + ':20px;z-index:2147483000;width:370px;max-width:calc(100vw - 32px);height:540px;max-height:calc(100vh - 120px);background:#fff;border-radius:14px;box-shadow:0 12px 40px rgba(0,0,0,.28);display:none;flex-direction:column;overflow:hidden;font-family:Inter,Arial,sans-serif;color:#20231f}' +
     '.jlc-panel.open{display:flex}' +
@@ -34,13 +34,13 @@
     '.jlc-close{background:none;border:0;color:#fff;font-size:22px;cursor:pointer;line-height:1}' +
     '.jlc-log{flex:1;overflow-y:auto;padding:14px;background:#f6f4ef;display:flex;flex-direction:column;gap:10px}' +
     '.jlc-msg{max-width:85%;padding:10px 12px;border-radius:12px;font-size:14px;line-height:1.45;white-space:pre-wrap;word-wrap:break-word}' +
-    '.jlc-msg a{color:#8c252c;text-decoration:underline}' +
+    '.jlc-msg a{color:#111111;text-decoration:underline}' +
     '.jlc-bot{background:#fff;align-self:flex-start;border:1px solid #e5e2db}' +
-    '.jlc-user{background:#8c252c;color:#fff;align-self:flex-end}' +
+    '.jlc-user{background:#111111;color:#fff;align-self:flex-end}' +
     '.jlc-typing{font-size:12px;color:#777;align-self:flex-start}' +
     '.jlc-form{display:flex;border-top:1px solid #e5e2db;background:#fff}' +
     '.jlc-form textarea{flex:1;border:0;padding:12px;font:inherit;font-size:14px;resize:none;height:48px;outline:none}' +
-    '.jlc-form button{border:0;background:#8c252c;color:#fff;padding:0 16px;font-weight:700;cursor:pointer}' +
+    '.jlc-form button{border:0;background:#111111;color:#fff;padding:0 16px;font-weight:700;cursor:pointer}' +
     '.jlc-form button[disabled]{opacity:.6;cursor:wait}' +
     '.jlc-foot{font-size:10.5px;color:#777;padding:6px 12px 8px;background:#fff;line-height:1.35}';
 
