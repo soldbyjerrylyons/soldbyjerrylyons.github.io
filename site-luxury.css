@@ -436,3 +436,4 @@ body.lux .brand-text span{font-size:.7rem;line-height:1.25;}
 body.lux .brand-text strong + span{font-size:.86rem;font-weight:600;letter-spacing:.07em;}
 @media (max-width:600px){body.lux .brand-text strong + span{font-size:.8rem;letter-spacing:.04em;}}
 .fair-housing .eho{flex:none;vertical-align:middle;}
+@media (max-width:600px){body.lux .btn-primary + .btn-outline{margin-left:0!important;margin-top:10px;}}
