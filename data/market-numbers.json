@@ -176,28 +176,28 @@
     }
   ],
   "baltimore_metro_weekly": {
-    "week_ending": "December 13, 2026",
+    "week_ending": "December 20, 2026",
     "source": "Bright MLS Weekly Market Report (Baltimore Metro snapshot)",
-    "updated": "2026-12-15",
+    "updated": "2026-12-22",
     "contracts": {
-      "value": 473,
-      "yoy": -11.3,
-      "wow": 3.1
+      "value": 464,
+      "yoy": -13.1,
+      "wow": -1.9
     },
     "new_listings": {
-      "value": 455,
-      "yoy": -5.6,
-      "wow": -12.0
+      "value": 411,
+      "yoy": -5.9,
+      "wow": -9.7
     },
     "active": {
-      "value": 6931,
-      "yoy": 24.5,
-      "wow": -2.6
+      "value": 6696,
+      "yoy": 24.4,
+      "wow": -3.4
     },
     "days": {
-      "value": 51,
-      "yoy": 12.0,
-      "wow": -5.0
+      "value": 55,
+      "yoy": 14.0,
+      "wow": 4.0
     }
   }
 }
