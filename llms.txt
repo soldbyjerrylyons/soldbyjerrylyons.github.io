@@ -36,9 +36,6 @@
 - [Maryland home-selling guide](https://jerrylyonsrealestate.com/site-selling-guide.html): prep, pricing, paperwork, costs and a checklist
 - [Seller net calculator](https://jerrylyonsrealestate.com/site-seller-net-calculator.html): estimate of what a seller walks away with
 - [Home value report](https://jerrylyonsrealestate.com/site-home-valuation.html): free estimate (estimate only, not an appraisal), refined with real comparable sales
-- [What's my Reisterstown home worth?](https://jerrylyonsrealestate.com/site-home-value-reisterstown.html): free estimate for Reisterstown homeowners (estimate only, not an appraisal)
-- [What's my Owings Mills home worth?](https://jerrylyonsrealestate.com/site-home-value-owings-mills.html): free estimate for Owings Mills homeowners (estimate only, not an appraisal)
-- [What's my Timonium home worth?](https://jerrylyonsrealestate.com/site-home-value-timonium.html): free estimate for Timonium and Lutherville homeowners (estimate only, not an appraisal)
 - [Market reports](https://jerrylyonsrealestate.com/site-market-reports.html): monthly and weekly Baltimore-area numbers from Bright MLS, plus mortgage rates
 - [First-time buyers](https://jerrylyonsrealestate.com/site-first-time-buyers.html): Maryland first-time buyer guide
 - [Reviews](https://jerrylyonsrealestate.com/site-reviews.html): client reviews, quoted word for word
