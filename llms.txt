@@ -33,6 +33,9 @@
 - [Maryland home-selling guide](https://jerrylyonsrealestate.com/site-selling-guide.html): prep, pricing, paperwork, costs and a checklist
 - [Seller net calculator](https://jerrylyonsrealestate.com/site-seller-net-calculator.html): estimate of what a seller walks away with
 - [Home value report](https://jerrylyonsrealestate.com/site-home-valuation.html): free estimate (estimate only, not an appraisal), refined with real comparable sales
+- [What's my Reisterstown home worth?](https://jerrylyonsrealestate.com/site-home-value-reisterstown.html): free estimate for Reisterstown homeowners (estimate only, not an appraisal)
+- [What's my Owings Mills home worth?](https://jerrylyonsrealestate.com/site-home-value-owings-mills.html): free estimate for Owings Mills homeowners (estimate only, not an appraisal)
+- [What's my Timonium home worth?](https://jerrylyonsrealestate.com/site-home-value-timonium.html): free estimate for Timonium and Lutherville homeowners (estimate only, not an appraisal)
 - [Market reports](https://jerrylyonsrealestate.com/site-market-reports.html): monthly and weekly Baltimore-area numbers from Bright MLS, plus mortgage rates
 - [First-time buyers](https://jerrylyonsrealestate.com/site-first-time-buyers.html): Maryland first-time buyer guide
 - [Reviews](https://jerrylyonsrealestate.com/site-reviews.html): client reviews, quoted word for word
@@ -42,6 +45,9 @@
 - [How Long Does It Take to Sell a Home in Baltimore County?](https://jerrylyonsrealestate.com/site-blog-how-long-to-sell-baltimore-county.html)
 - [What Does It Cost to Buy a Home in Reisterstown, MD?](https://jerrylyonsrealestate.com/site-blog-cost-to-buy-reisterstown.html)
 - [What's It Like to Live in Owings Mills, MD?](https://jerrylyonsrealestate.com/site-blog-living-in-owings-mills.html)
+- [What's It Like to Live in Reisterstown, MD?](https://jerrylyonsrealestate.com/site-blog-living-in-reisterstown.html)
+- [What's It Like to Live in Timonium and Lutherville, MD?](https://jerrylyonsrealestate.com/site-blog-living-in-timonium.html)
+- [What's It Like to Live in Pikesville, MD?](https://jerrylyonsrealestate.com/site-blog-living-in-pikesville.html)
 - [What it costs to sell a house in Maryland](https://jerrylyonsrealestate.com/site-blog-cost-to-sell-maryland.html)
 - [Maryland first-time buyer guide](https://jerrylyonsrealestate.com/site-blog-first-time-buyer-guide.html)
 - [Rent vs. buy in Maryland](https://jerrylyonsrealestate.com/site-blog-rent-vs-buy-maryland.html)
