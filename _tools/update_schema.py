@@ -26,6 +26,9 @@ AREAS = [
     {"@type": "City", "name": "Reisterstown", "containedInPlace": {"@type": "State", "name": "Maryland"}},
     {"@type": "City", "name": "Owings Mills", "containedInPlace": {"@type": "State", "name": "Maryland"}},
     {"@type": "AdministrativeArea", "name": "Baltimore County", "containedInPlace": {"@type": "State", "name": "Maryland"}},
+    {"@type": "City", "name": "Pikesville", "containedInPlace": {"@type": "State", "name": "Maryland"}},
+    {"@type": "City", "name": "Timonium", "containedInPlace": {"@type": "State", "name": "Maryland"}},
+    {"@type": "State", "name": "Maryland"},
 ]
 ORG_ID = "https://nextsteprealtymd.com/#organization"
 GRAPH = {
@@ -35,7 +38,7 @@ GRAPH = {
             "@type": "RealEstateAgent", "@id": SITE + "#agent",
             "name": "Jerry Lyons", "alternateName": "Jerry Lyons, REALTOR®",
             "description": "Jerry Lyons, REALTOR®, a Maryland real estate agent with Next Step Realty, helping home buyers and sellers in Reisterstown, Owings Mills and Baltimore County. Licensed in Maryland since 2021, after 23 years in customer service.",
-            "url": SITE, "image": SITE + "jerry-headshot.jpg",
+            "url": SITE, "image": SITE + "jerry-headshot.jpg", "logo": SITE + "logo-mark-black.svg",
             "telephone": "(410) 430-3877", "email": "Jerry@nextsteprealtymd.com",
             "address": ADDRESS, "areaServed": AREAS,
             "parentOrganization": {"@id": ORG_ID},

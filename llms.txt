@@ -28,6 +28,8 @@
 - [Reisterstown, MD](https://jerrylyonsrealestate.com/site-reisterstown.html): homes for sale and local guide
 - [Owings Mills, MD](https://jerrylyonsrealestate.com/site-owings-mills.html): homes for sale and local guide
 - [Baltimore City & County](https://jerrylyonsrealestate.com/site-baltimore.html): homes for sale and local guide
+- [Timonium, MD](https://jerrylyonsrealestate.com/site-timonium.html): homes for sale and local guide
+- [Pikesville, MD](https://jerrylyonsrealestate.com/site-pikesville.html): homes for sale and local guide
 - [Buy a home](https://jerrylyonsrealestate.com/site-buy.html): search Bright MLS listings
 - [Sell a home](https://jerrylyonsrealestate.com/site-sell.html): the selling process
 - [Maryland home-selling guide](https://jerrylyonsrealestate.com/site-selling-guide.html): prep, pricing, paperwork, costs and a checklist
@@ -39,6 +41,10 @@
 - [Market reports](https://jerrylyonsrealestate.com/site-market-reports.html): monthly and weekly Baltimore-area numbers from Bright MLS, plus mortgage rates
 - [First-time buyers](https://jerrylyonsrealestate.com/site-first-time-buyers.html): Maryland first-time buyer guide
 - [Reviews](https://jerrylyonsrealestate.com/site-reviews.html): client reviews, quoted word for word
+- [Communities](https://jerrylyonsrealestate.com/site-communities.html): neighborhood guides and areas served
+- [Blog and guides](https://jerrylyonsrealestate.com/site-blog.html): all buyer, seller and local guides
+- [Open houses](https://jerrylyonsrealestate.com/site-open-houses.html): upcoming open houses
+- [Recently sold](https://jerrylyonsrealestate.com/site-recently-sold.html): closed sales where Jerry represented the buyer or seller
 
 ## Guides
 - [How Much Do I Need Down for a $400K Home in Maryland?](https://jerrylyonsrealestate.com/site-blog-down-payment-400k-maryland.html)
