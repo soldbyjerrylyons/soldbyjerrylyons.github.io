@@ -22,13 +22,14 @@ SAME_AS = [
 ]
 ADDRESS = {"@type": "PostalAddress", "streetAddress": "22 W Padonia Rd, Suite A-100",
            "addressLocality": "Timonium", "addressRegion": "MD", "postalCode": "21093", "addressCountry": "US"}
+# Jerry serves all of Maryland (Jerry, Dec 30, 2026): the state comes first, then the towns the site lists.
 AREAS = [
+    {"@type": "State", "name": "Maryland"},
     {"@type": "City", "name": "Reisterstown", "containedInPlace": {"@type": "State", "name": "Maryland"}},
     {"@type": "City", "name": "Owings Mills", "containedInPlace": {"@type": "State", "name": "Maryland"}},
     {"@type": "AdministrativeArea", "name": "Baltimore County", "containedInPlace": {"@type": "State", "name": "Maryland"}},
     {"@type": "City", "name": "Pikesville", "containedInPlace": {"@type": "State", "name": "Maryland"}},
     {"@type": "City", "name": "Timonium", "containedInPlace": {"@type": "State", "name": "Maryland"}},
-    {"@type": "State", "name": "Maryland"},
 ]
 ORG_ID = "https://nextsteprealtymd.com/#organization"
 GRAPH = {

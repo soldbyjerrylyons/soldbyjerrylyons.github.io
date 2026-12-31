@@ -30,6 +30,8 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="preconnect" href="https://images.unsplash.com">
 <link href="https://fonts.googleapis.com/css2?family=EB+Garamond:wght@500&family=Cormorant+Garamond:ital,wght@0,400;1,400;1,500&family=Montserrat:wght@300;400;500;600&display=swap" rel="stylesheet">
+<link rel="preload" as="image" href="https://images.unsplash.com/photo-1733244766159-f58f4184fd38?fm=jpg&q=80&w=1000&auto=format&fit=crop" media="(max-width: 800px)" data-bg-preload fetchpriority="high">
+<link rel="preload" as="image" href="https://images.unsplash.com/photo-1733244766159-f58f4184fd38?fm=jpg&q=80&w=1800&auto=format&fit=crop" media="(min-width: 801px)" data-bg-preload fetchpriority="high">
 <link rel="stylesheet" href="site-styles.css">
 <link rel="stylesheet" href="site-luxury.css">
 <script type="application/ld+json">{
@@ -55,6 +57,10 @@
         "addressCountry": "US"
       },
       "areaServed": [
+        {
+          "@type": "State",
+          "name": "Maryland"
+        },
         {
           "@type": "City",
           "name": "Reisterstown",
@@ -94,10 +100,6 @@
             "@type": "State",
             "name": "Maryland"
           }
-        },
-        {
-          "@type": "State",
-          "name": "Maryland"
         }
       ],
       "parentOrganization": {
@@ -148,6 +150,10 @@
       },
       "areaServed": [
         {
+          "@type": "State",
+          "name": "Maryland"
+        },
+        {
           "@type": "City",
           "name": "Reisterstown",
           "containedInPlace": {
@@ -186,10 +192,6 @@
             "@type": "State",
             "name": "Maryland"
           }
-        },
-        {
-          "@type": "State",
-          "name": "Maryland"
         }
       ],
       "sameAs": [
@@ -297,7 +299,7 @@
     </div>
   </header>
 
-  <section class="page-hero" style="background-image:url('https://images.unsplash.com/photo-1733244766159-f58f4184fd38?fm=jpg&q=80&w=1800&auto=format&fit=crop');">
+  <section class="page-hero" data-bg="photo-1733244766159-f58f4184fd38-q80">
     <div class="container">
       <div class="breadcrumb"><a href="site-index.html">Home</a> / <a href="site-blog.html">Blog</a> / Down Payment on a $400K Home</div>
       <span class="eyebrow">Buyers</span>

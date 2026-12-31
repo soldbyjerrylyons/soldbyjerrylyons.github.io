@@ -30,6 +30,8 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="preconnect" href="https://images.unsplash.com">
 <link href="https://fonts.googleapis.com/css2?family=EB+Garamond:wght@500&family=Cormorant+Garamond:ital,wght@0,400;1,400;1,500&family=Montserrat:wght@300;400;500;600&display=swap" rel="stylesheet">
+<link rel="preload" as="image" href="https://images.unsplash.com/photo-1638262052640-82e94d64664a?fm=jpg&q=80&w=1000&auto=format&fit=crop" media="(max-width: 800px)" data-bg-preload fetchpriority="high">
+<link rel="preload" as="image" href="https://images.unsplash.com/photo-1638262052640-82e94d64664a?fm=jpg&q=80&w=1800&auto=format&fit=crop" media="(min-width: 801px)" data-bg-preload fetchpriority="high">
 <link rel="stylesheet" href="site-styles.css">
 <link rel="stylesheet" href="site-luxury.css">
 <script type="application/ld+json">{
@@ -55,6 +57,10 @@
         "addressCountry": "US"
       },
       "areaServed": [
+        {
+          "@type": "State",
+          "name": "Maryland"
+        },
         {
           "@type": "City",
           "name": "Reisterstown",
@@ -94,10 +100,6 @@
             "@type": "State",
             "name": "Maryland"
           }
-        },
-        {
-          "@type": "State",
-          "name": "Maryland"
         }
       ],
       "parentOrganization": {
@@ -148,6 +150,10 @@
       },
       "areaServed": [
         {
+          "@type": "State",
+          "name": "Maryland"
+        },
+        {
           "@type": "City",
           "name": "Reisterstown",
           "containedInPlace": {
@@ -186,10 +192,6 @@
             "@type": "State",
             "name": "Maryland"
           }
-        },
-        {
-          "@type": "State",
-          "name": "Maryland"
         }
       ],
       "sameAs": [
@@ -231,7 +233,7 @@
       "name": "What areas does Jerry Lyons serve?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Jerry works with buyers and sellers in Reisterstown, Owings Mills and Baltimore County, including Pikesville and Timonium. He also works with clients across Maryland. See the Communities page for more."
+        "text": "Jerry helps buyers and sellers throughout Maryland, with the Baltimore area as his home base, including Reisterstown, Owings Mills, Pikesville and Timonium. See the Communities page for more."
       }
     },
     {
@@ -305,7 +307,7 @@
   </header>
 
   
-  <section class="page-hero" style="background-image:url('https://images.unsplash.com/photo-1638262052640-82e94d64664a?fm=jpg&q=80&w=1800&auto=format&fit=crop');">
+  <section class="page-hero" data-bg="photo-1638262052640-82e94d64664a-q80">
     <div class="container">
       <div class="breadcrumb"><a href="site-index.html">Home</a> / Contact</div>
       <span class="eyebrow">Let's Talk</span>
@@ -350,7 +352,7 @@
       <div class="faq-list">
         <details>
           <summary>What areas does Jerry Lyons serve?</summary>
-          <p>Jerry works with buyers and sellers in Reisterstown, Owings Mills and Baltimore County, including Pikesville and Timonium. He also works with clients across Maryland. See the <a href="site-communities.html">Communities page</a> for more.</p>
+          <p>Jerry helps buyers and sellers throughout Maryland, with the Baltimore area as his home base, including Reisterstown, Owings Mills, Pikesville and Timonium. See the <a href="site-communities.html">Communities page</a> for more.</p>
         </details>
         <details>
           <summary>How do I reach Jerry Lyons?</summary>

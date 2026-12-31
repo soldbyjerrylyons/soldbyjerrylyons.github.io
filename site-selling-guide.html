@@ -30,6 +30,8 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="preconnect" href="https://images.unsplash.com">
 <link href="https://fonts.googleapis.com/css2?family=EB+Garamond:wght@500&family=Cormorant+Garamond:ital,wght@0,400;1,400;1,500&family=Montserrat:wght@300;400;500;600&display=swap" rel="stylesheet">
+<link rel="preload" as="image" href="https://images.unsplash.com/photo-1600210492486-724fe5c67fb0?fm=jpg&q=72&w=1000&auto=format&fit=crop" media="(max-width: 800px)" data-bg-preload fetchpriority="high">
+<link rel="preload" as="image" href="https://images.unsplash.com/photo-1600210492486-724fe5c67fb0?fm=jpg&q=72&w=1800&auto=format&fit=crop" media="(min-width: 801px)" data-bg-preload fetchpriority="high">
 <link rel="stylesheet" href="site-styles.css">
 <link rel="stylesheet" href="site-luxury.css">
 <script type="application/ld+json">{
@@ -55,6 +57,10 @@
         "addressCountry": "US"
       },
       "areaServed": [
+        {
+          "@type": "State",
+          "name": "Maryland"
+        },
         {
           "@type": "City",
           "name": "Reisterstown",
@@ -94,10 +100,6 @@
             "@type": "State",
             "name": "Maryland"
           }
-        },
-        {
-          "@type": "State",
-          "name": "Maryland"
         }
       ],
       "parentOrganization": {
@@ -148,6 +150,10 @@
       },
       "areaServed": [
         {
+          "@type": "State",
+          "name": "Maryland"
+        },
+        {
           "@type": "City",
           "name": "Reisterstown",
           "containedInPlace": {
@@ -186,10 +192,6 @@
             "@type": "State",
             "name": "Maryland"
           }
-        },
-        {
-          "@type": "State",
-          "name": "Maryland"
         }
       ],
       "sameAs": [
@@ -259,7 +261,7 @@
   </header>
 
   
-  <section class="page-hero" style="background-image:url('https://images.unsplash.com/photo-1600210492486-724fe5c67fb0?fm=jpg&q=72&w=1800&auto=format&fit=crop');">
+  <section class="page-hero" data-bg="photo-1600210492486-724fe5c67fb0-q72">
     <div class="container">
       <div class="breadcrumb"><a href="site-index.html">Home</a> / <a href="site-sell.html">Sell a Home</a> / Selling Guide</div>
       <span class="eyebrow">Free Guide</span>
