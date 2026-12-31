@@ -123,6 +123,12 @@ def main():
     except Exception as e:
         print("note: market-numbers.json not updated:", e)
     print("UPDATED: week ending", week, json.dumps(rows))
+    try:  # keep the "Baltimore Metro Market Right Now" summary in step with the record
+        sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
+        import update_market_snapshot
+        update_market_snapshot.update()
+    except Exception as e:
+        print("note: market snapshot not refreshed:", e)
     return 0
 
 
