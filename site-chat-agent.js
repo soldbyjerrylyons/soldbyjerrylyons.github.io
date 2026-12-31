@@ -138,6 +138,11 @@
       var reply = (data && data.reply) || "Sorry - I'm having trouble right now. You can reach Jerry at (410) 430-3877.";
       if (data && data.ok) {
         state.specialist = data.specialist || state.specialist;
+        if (!state.leadSaved && data.leadSaved) {
+          try {
+            if (typeof window.jlTrackLead === 'function') window.jlTrackLead('website-chat');
+          } catch (e) {}
+        }
         state.leadSaved = Boolean(data.leadSaved);
         state.messages.push({ role: 'assistant', content: reply });
       } else {

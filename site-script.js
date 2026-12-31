@@ -99,6 +99,21 @@ function goToThankYou(url, promises) {
   setTimeout(go, 4000);
 }
 
+// Records one GA4 lead per submission as soon as any copy of the lead arrives.
+function trackLeadWhenArrived(form, promises) {
+  var tracked = false;
+  promises.forEach(function (p) {
+    Promise.resolve(p).then(function (ok) {
+      if (!ok || tracked) return;
+      tracked = true;
+      try {
+        if (typeof window.jlTrackLead === 'function') window.jlTrackLead(form.id || 'website-form');
+      } catch (e) {}
+    }).catch(function () {});
+  });
+  return promises;
+}
+
 // True once the lead has arrived somewhere. Gives a slow second copy up to 3
 // more seconds to finish. False when every copy failed or nothing answered in 20 seconds.
 function leadArrived(promises) {
@@ -273,7 +288,7 @@ document.addEventListener('DOMContentLoaded', function () {
       // Forms with data-thank-you go to their thank-you page (where the ad
       // "Lead" conversion fires); the rest keep the on-page confirmation.
       setSending(form, true);
-      leadArrived([fubSent, backupSent]).then(function (ok) {
+      leadArrived(trackLeadWhenArrived(form, [fubSent, backupSent])).then(function (ok) {
         if (!ok) { setSending(form, false); showLeadError(form); return; }
         if (form.dataset.thankYou) { window.location.href = form.dataset.thankYou; return; }
         setSending(form, false);
@@ -373,7 +388,7 @@ document.addEventListener('DOMContentLoaded', function () {
         formData.append('intent', state.intent || '');
         formData.append('timeline', state.timeline || '');
 
-        leadArrived([quizSent, sendToFormspree(formData)]).then(function (ok) {
+        leadArrived(trackLeadWhenArrived(quizForm, [quizSent, sendToFormspree(formData)])).then(function (ok) {
           setSending(quizForm, false);
           if (!ok) { showLeadError(quizForm); return; }
           goToStep(4);
@@ -395,7 +410,7 @@ document.addEventListener('DOMContentLoaded', function () {
       formData.append('_subject', 'New Website Lead: Footer Form (' + intent + ')');
 
       setSending(footerForm, true);
-      leadArrived([sendToFUB('footer-contact', intent, values), sendToFormspree(formData)]).then(function (ok) {
+      leadArrived(trackLeadWhenArrived(footerForm, [sendToFUB('footer-contact', intent, values), sendToFormspree(formData)])).then(function (ok) {
         setSending(footerForm, false);
         if (!ok) { showLeadError(footerForm); return; }
         footerForm.style.display = 'none';
@@ -444,6 +459,10 @@ document.addEventListener('DOMContentLoaded', function () {
       formData.append('_subject', 'New Website Lead: Website – Home Valuation');
       formData.append('fub_tags', fubTags);
 
+      var valuationReceived;
+      var valuationArrived = new Promise(function (resolve) { valuationReceived = resolve; });
+      trackLeadWhenArrived(valForm, [valuationArrived]);
+
       fetch(FUB_RELAY_URL, {
         method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(payload)
       }).then(function (response) {
@@ -456,6 +475,7 @@ document.addEventListener('DOMContentLoaded', function () {
           return body;
         });
       }).then(function (report) {
+        valuationReceived(true);
         // Normal path: save the estimate and open the thank-you page, which shows it.
         var saved = false;
         try {
@@ -496,8 +516,9 @@ document.addEventListener('DOMContentLoaded', function () {
         // No estimate, but Jerry still has the request.
         var received = ' Jerry received your request. You can also call or text him at (410) 430-3877.';
         var failText = error instanceof TypeError ? 'We could not reach the estimate service.' : (error.message || 'We could not complete the report.');
-        if (error.leadSaved) { finish(failText + received); return; }
+        if (error.leadSaved) { valuationReceived(true); finish(failText + received); return; }
         sendToFormspree(formData).then(function (ok) {
+          if (ok) valuationReceived(true);
           finish(ok ? failText + received : 'Your request did not go through. Please call or text Jerry at (410) 430-3877.');
         });
       });
